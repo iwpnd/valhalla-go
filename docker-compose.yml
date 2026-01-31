@@ -1,0 +1,66 @@
+# Unified Docker Compose targeting different stages
+services:
+  # Builder stage - Full development environment (2.85GB)
+  valhalla-go:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    volumes:
+      - ./tmp:/app/tmp:ro
+      - .:/app
+    working_dir: /app
+    environment:
+      - CGO_ENABLED=1
+      - PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig:/usr/lib/*/pkgconfig
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
+    command: ["make", "run-linux"]
+
+  # Dev stage - Development with compilation capability (~800MB)
+  valhalla-go-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dev
+    volumes:
+      - ./tmp:/app/tmp:ro
+      - .:/app  # Mount source for live development
+    working_dir: /app
+    environment:
+      - CGO_ENABLED=1
+      - PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/lib/pkgconfig
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
+      - CGO_CPPFLAGS=-I/usr/local/include -I/usr/include
+      - CGO_CXXFLAGS=-std=c++20 -Wno-psabi
+      - CGO_LDFLAGS=-L/usr/local/lib -lvalhalla -lprime_server -lgeotiff -lcurl -lprotobuf -lsqlite3 -lzmq -lz -llz4 -lminizip -lrttopo -lfreexl -lproj -ltiff
+    command: ["/bin/bash"]
+    stdin_open: true
+    tty: true
+
+  # Final stage - Minimal production runtime (465MB)
+  valhalla-go-final:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+    volumes:
+      - ./tmp:/app/tmp:ro
+    working_dir: /app
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
+    # No source mount - production ready binary only
+
+  # Convenience: Run minimal in production mode
+  valhalla-go-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+    volumes:
+      - ./tmp:/app/tmp:ro
+      # Optional: mount custom binaries
+      # - ./dist:/app/dist:ro
+    working_dir: /app
+    environment:
+      - LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
+    # Could run different binary: command: ["/app/dist/route_server"]

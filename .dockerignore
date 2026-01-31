@@ -1,0 +1,34 @@
+# Git files
+.git
+.gitignore
+.gitattributes
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build artifacts and temporary files
+*.o
+*.a
+*.so
+
+# Go build cache and modules (we'll download in container)
+vendor/
+
+# Documentation
+README.md
+*.md
+
+# Test files and logs
+*.log
+*.test
+
+# Any other temporary directories
+.tmp
