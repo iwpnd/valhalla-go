@@ -8,15 +8,6 @@ Go bindings for the [Valhalla](https://valhalla.mapzen.com/) routing engine.
 
 Valhalla is an open source routing engine and accompanying libraries for use with OpenStreetMap data. This Go package provides a native interface to Valhalla's routing, matrix, isochrone, and other geospatial services.
 
-## Features
-
-- **Route calculation**: Find optimal paths between locations
-- **Matrix computation**: Calculate time/distance matrices between multiple points
-- **Isochrone generation**: Create service area polygons
-- **Location search**: Find nearest roads to coordinates
-- **Elevation sampling**: Get elevation data for locations
-- **Status monitoring**: Check service health
-
 ## Prerequisites
 
 - **Go 1.25+**: Required for building the bindings
@@ -28,23 +19,6 @@ Valhalla is an open source routing engine and accompanying libraries for use wit
 ## Installation
 
 ### Step 1: Install Valhalla
-
-#### Ubuntu/Debian
-```bash
-sudo apt-get install libvalhalla-dev valhalla-bin libboost-dev
-```
-
-#### CentOS/RHEL/Fedora
-```bash
-sudo yum install valhalla-devel boost-devel
-# or on newer systems:
-sudo dnf install valhalla-devel boost-devel
-```
-
-#### macOS (Homebrew)
-```bash
-brew install valhalla boost
-```
 
 #### From Source
 ```bash
@@ -239,33 +213,6 @@ go build
 - **Reuse Actors**: Create one actor per configuration and reuse it
 - **Memory**: Actors cache tile data in memory for performance
 - **CGo Overhead**: Minimal overhead for typical request sizes
-
-## Troubleshooting
-
-### Build Issues
-
-1. **pkg-config not found**: Install pkg-config and ensure Valhalla is installed with development headers
-2. **CGo not enabled**: `export CGO_ENABLED=1`
-3. **Missing Valhalla**: Install Valhalla development packages or build from source
-
-### Runtime Issues
-
-1. **Tile data**: Most methods require tile data to be available at configured paths
-2. **Configuration errors**: Validate JSON configuration format
-3. **Memory usage**: Monitor memory with large tile datasets
-
-### Common Error Messages
-
-- `"failed to create Valhalla actor"`: Configuration or dependency issue
-- `"actor is closed"`: Attempting to use actor after Close()
-- `"failed to marshal request"`: Invalid request structure
-
-### Docker 
-
-```bash
-# Interactive development shell (currently broken)
-docker-compose run --rm valhalla-go-dev
-```
 
 ## Contributing
 
